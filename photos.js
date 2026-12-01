@@ -10,11 +10,11 @@ export const PHOTOS = {
     color: '#e8e4dc',
   },
   niveau1: {
-    base: '/images/niveau1-conductrice.jpg',
-    selfHosted: true,
-    position: '50% 25%',
-    alt: 'Une conductrice âgée sourit, ses clés de voiture à la main, devant sa voiture',
-    color: '#c9c3b8',
+    base: 'https://images.unsplash.com/photo-1764173039743-c5c503f1a408',
+    alt: 'Un conducteur âgé monte dans sa voiture',
+    color: '#d8d9b8',
+    credit: 'Centre for Ageing Better',
+    page: 'https://unsplash.com/photos/aang4D4VMEI',
   },
   niveau2: {
     base: '/images/niveau2-chauffeur.jpg',
