@@ -3,11 +3,11 @@
 // puis remplacez `base` par '/images/nom-du-fichier.jpg' et passez `selfHosted: true`.
 export const PHOTOS = {
   hero: {
-    base: 'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133',
-    alt: 'Une médecin souriante échange avec un patient pendant une consultation',
-    color: '#c9d6df',
-    credit: 'National Cancer Institute',
-    page: 'https://unsplash.com/photos/tl447mekwuQ',
+    base: '/images/niveau2-consultation.jpg',
+    selfHosted: true,
+    position: '50% 45%',
+    alt: 'Un médecin souriant remplit le formulaire d\'aptitude à la conduite en face de son patient',
+    color: '#e8e4dc',
   },
   niveau1: {
     base: 'https://images.unsplash.com/photo-1764173039743-c5c503f1a408',
@@ -17,13 +17,6 @@ export const PHOTOS = {
     page: 'https://unsplash.com/photos/aang4D4VMEI',
   },
   niveau2: {
-    base: '/images/niveau2-consultation.jpg',
-    selfHosted: true,
-    position: '50% 45%',
-    alt: 'Un médecin souriant remplit le formulaire d\'aptitude en face d\'un chauffeur professionnel',
-    color: '#e8e4dc',
-  },
-  niveau2card: {
     base: '/images/niveau2-chauffeur.jpg',
     selfHosted: true,
     position: '40% 40%',
