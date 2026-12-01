@@ -1,16 +1,24 @@
 @import url('https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap');
 
 :root {
-  /* Couleurs — bleu confiance médicale + accent rouge suisse, sobre */
+  /* Couleurs — bleus du logo MedSpaces + deux teintes de repère :
+     vert d'eau pour le niveau 1, ambre pour le niveau 2. Rouge réservé à l'appel. */
   --color-navy: #123456;
+  --color-royal: #0B4DA8;
   --color-blue: #2E6FA8;
+  --color-sky: #38B6FF;
+  --color-sky-soft: #E4F4FF;
   --color-blue-light: #E7F0F8;
-  --color-bg: #F7FAFC;
+  --color-teal: #0E8C7C;
+  --color-teal-soft: #DFF4F0;
+  --color-amber: #E08A12;
+  --color-amber-soft: #FFF1D6;
+  --color-bg: #F4F9FD;
   --color-white: #FFFFFF;
   --color-ink: #1B2A36;
   --color-ink-soft: #4B5D6B;
   --color-red: #C8232A;
-  --color-line: #DCE6EE;
+  --color-line: #D6E4EF;
   --color-success: #2F7A5C;
 
   --font-display: 'Archivo', system-ui, sans-serif;
@@ -80,8 +88,8 @@ select:focus-visible {
   font-size: 0.78rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--color-blue);
-  background: var(--color-blue-light);
+  color: var(--accent-ink, var(--color-royal));
+  background: var(--accent-soft, var(--color-sky-soft));
   border: 1px solid var(--color-line);
   padding: 0.35rem 0.75rem;
   border-radius: 999px;
@@ -132,9 +140,23 @@ select:focus-visible {
   position: relative;
   background: var(--color-white);
   border: 1.5px solid var(--color-line);
+  border-top: 5px solid var(--accent, var(--color-sky));
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-card);
   padding: 1.75rem;
+}
+
+/* Repères de couleur : niveau 1 = vert d'eau, niveau 2 = ambre */
+.tone-teal  { --accent: var(--color-teal);  --accent-soft: var(--color-teal-soft);  --accent-ink: #0A6B5E; }
+.tone-amber { --accent: var(--color-amber); --accent-soft: var(--color-amber-soft); --accent-ink: #8A5200; }
+
+/* Cadre photo */
+.photo-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  box-shadow: 0 18px 44px rgba(18, 52, 86, 0.18);
+  background: var(--color-sky-soft);
 }
 .permit-card::before {
   content: "";
@@ -152,16 +174,20 @@ select:focus-visible {
   font-size: 0.68rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  background: var(--color-navy);
+  background: var(--accent, var(--color-navy));
   color: var(--color-white);
   padding: 0.3rem 0.65rem;
   border-radius: 999px;
   box-shadow: 0 2px 8px rgba(0,0,0,0.15);
 }
-.permit-card__stamp.stamp-red { background: var(--color-red); }
+.permit-card__stamp.stamp-red { background: var(--color-amber); }
 
 .section { padding: clamp(3rem, 6vw, 6rem) 0; }
-.section-alt { background: var(--color-white); border-top: 1px solid var(--color-line); border-bottom: 1px solid var(--color-line); }
+.section-alt {
+  background: linear-gradient(180deg, var(--color-white) 0%, var(--color-sky-soft) 100%);
+  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+}
 
 .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; }

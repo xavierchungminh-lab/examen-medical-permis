@@ -1,0 +1,37 @@
+---
+import { PHOTOS, photoUrl, photoSrcset } from '../photos.js';
+
+const {
+  name,
+  ratio = 4 / 3,
+  sizes = '100vw',
+  eager = false,
+  class: className = '',
+} = Astro.props;
+
+const photo = PHOTOS[name];
+const w = 1200;
+const h = Math.round(w / ratio);
+---
+<img
+  class={`photo ${className}`}
+  src={photoUrl(photo, w, ratio)}
+  srcset={photoSrcset(photo, ratio)}
+  sizes={sizes}
+  width={w}
+  height={h}
+  alt={photo.alt}
+  loading={eager ? 'eager' : 'lazy'}
+  fetchpriority={eager ? 'high' : 'auto'}
+  decoding="async"
+  style={`aspect-ratio:${ratio}; background:${photo.color};`}
+/>
+
+<style>
+  .photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+</style>

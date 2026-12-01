@@ -1,4 +1,6 @@
 ---
+import { PHOTOS } from '../photos.js';
+const credits = Object.values(PHOTOS);
 import Icon from './Icon.astro';
 import { PHONE_DISPLAY, PHONE_TEL, EMAIL, CENTRES } from '../consts.js';
 const year = new Date().getFullYear();
@@ -49,6 +51,7 @@ const year = new Date().getFullYear();
 
   <div class="container footer-bottom">
     <p>© {year} Examen Médical Permis de Conduire Genève. Tous droits réservés.</p>
+    <p class="photo-credits">Photos : {credits.map((c,i) => (<><a href={c.page} rel="noopener" target="_blank">{c.credit}</a>{i < credits.length-1 ? ', ' : ''}</>))} sur <a href="https://unsplash.com" rel="noopener" target="_blank">Unsplash</a>.</p>
     <p class="footer-note">Cabinets médicaux privés indépendants — non affiliés à l'Office cantonal des véhicules (OCV).</p>
   </div>
 </footer>

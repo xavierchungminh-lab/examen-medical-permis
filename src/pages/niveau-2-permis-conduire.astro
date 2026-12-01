@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
 import { PHONE_DISPLAY, PHONE_TEL } from '../consts.js';
 
 const title = "Médecin Niveau 2 — Aptitude à la Conduite Professionnelle à Genève";
@@ -8,9 +9,10 @@ const description = "Examen médical niveau 2 à Genève pour chauffeurs profess
 ---
 <BaseLayout title={title} description={description} path="/niveau-2-permis-conduire/">
 
-  <section class="section page-hero">
-    <div class="container">
-      <span class="eyebrow stamp-red-eyebrow"><Icon name="shield" size={14}/> Niveau 2</span>
+  <section class="section page-hero tone-amber">
+    <div class="container hero-split">
+      <div class="hero-text">
+      <span class="eyebrow"><Icon name="shield" size={14}/> Niveau 2</span>
       <h1>Examen médical niveau 2 pour l'aptitude à la conduite professionnelle</h1>
       <p class="hero-lead">
         L'examen niveau 2 s'adresse aux conducteurs professionnels et aux titulaires des <strong>catégories C et D</strong>
@@ -21,6 +23,8 @@ const description = "Examen médical niveau 2 à Genève pour chauffeurs profess
         <a href="/contact/" class="btn btn-primary">Prendre rendez-vous</a>
         <a href={`tel:${PHONE_TEL}`} class="btn btn-call"><Icon name="phone" size={16}/> {PHONE_DISPLAY}</a>
       </div>
+      </div>
+      <div class="photo-frame hero-pic"><Photo name="niveau2" ratio={4/3} sizes="(max-width: 860px) 100vw, 480px" eager /></div>
     </div>
   </section>
 
@@ -101,6 +105,10 @@ const description = "Examen médical niveau 2 à Genève pour chauffeurs profess
 </BaseLayout>
 
 <style>
+  .page-hero { background: linear-gradient(180deg, var(--accent-soft) 0%, transparent 100%); }
+  .hero-split { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 3rem; align-items: center; }
+  @media (max-width: 860px) { .hero-split { grid-template-columns: 1fr; } }
+  .hero-pic { border-radius: 24px 24px 24px 72px; }
   .hero-lead { max-width: 70ch; font-size: 1.05rem; }
   .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
   .check-list { list-style: none; padding: 0; margin: 1.25rem 0; display: flex; flex-direction: column; gap: 0.75rem; }
