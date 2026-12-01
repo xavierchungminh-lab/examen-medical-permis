@@ -1,6 +1,6 @@
 ---
 import { PHOTOS } from '../photos.js';
-const credits = Object.values(PHOTOS);
+const credits = Object.values(PHOTOS).filter((c) => c.credit);
 import Icon from './Icon.astro';
 import { PHONE_DISPLAY, PHONE_TEL, EMAIL, CENTRES } from '../consts.js';
 const year = new Date().getFullYear();

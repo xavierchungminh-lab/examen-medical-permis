@@ -24,7 +24,7 @@ const h = Math.round(w / ratio);
   loading={eager ? 'eager' : 'lazy'}
   fetchpriority={eager ? 'high' : 'auto'}
   decoding="async"
-  style={`aspect-ratio:${ratio}; background:${photo.color};`}
+  style={`aspect-ratio:${ratio}; background:${photo.color};${photo.position ? ` object-position:${photo.position};` : ''}`}
 />
 
 <style>

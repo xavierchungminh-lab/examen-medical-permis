@@ -17,11 +17,18 @@ export const PHOTOS = {
     page: 'https://unsplash.com/photos/aang4D4VMEI',
   },
   niveau2: {
-    base: 'https://images.unsplash.com/photo-1768554058655-ffc14e476826',
-    alt: 'Un chauffeur professionnel dans la cabine de son camion',
-    color: '#c5d3c2',
-    credit: 'Polina Kuzovkova',
-    page: 'https://unsplash.com/photos/TH6IjM_b_vg',
+    base: '/images/niveau2-consultation.jpg',
+    selfHosted: true,
+    position: '50% 45%',
+    alt: 'Un médecin souriant remplit le formulaire d\'aptitude en face d\'un chauffeur professionnel',
+    color: '#e8e4dc',
+  },
+  niveau2card: {
+    base: '/images/niveau2-chauffeur.jpg',
+    selfHosted: true,
+    position: '40% 40%',
+    alt: 'Un chauffeur professionnel souriant au volant de son camion',
+    color: '#b9bec4',
   },
   geneve: {
     base: 'https://images.unsplash.com/photo-1584200463394-bba4b2117e4d',
